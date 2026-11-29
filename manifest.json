@@ -1,17 +1,43 @@
 {
     "manifest_version": 3,
-    "name": "Study Bot",
-    "version": "0.2.0",
+    "name": "Piko Ai",
+    "version": "0.4.1",
     "minimum_chrome_version": "138",
-    "description": "Get a short study hint for highlighted text with Chrome’s on-device model.",
+    "description": "Ask study questions and get hints for highlighted passages with Chrome’s on-device model.",
     "permissions": [
         "activeTab",
+        "contextMenus",
         "scripting"
     ],
     "action": {
-        "default_title": "Ask Study Bot"
+        "default_title": "Ask Piko Ai"
     },
     "background": {
         "service_worker": "background.js"
-    }
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "piko-sprites.webp"
+            ],
+            "matches": [
+                "http://*/*",
+                "https://*/*",
+                "file:///*"
+            ]
+        }
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "http://*/*",
+                "https://*/*"
+            ],
+            "js": [
+                "mascot.js",
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
 }
