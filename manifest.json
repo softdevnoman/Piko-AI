@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Study Bot",
+    "version": "0.2.0",
+    "minimum_chrome_version": "138",
+    "description": "Get a short study hint for highlighted text with Chrome’s on-device model.",
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "action": {
+        "default_title": "Ask Study Bot"
+    },
+    "background": {
+        "service_worker": "background.js"
+    }
+}
